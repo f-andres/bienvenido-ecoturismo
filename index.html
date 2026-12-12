@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BIENVENIDOS – Descubre la naturaleza. Menos información, más inspiración. Explora destinos de turismo ecológico.">
+    <title>BIENVENIDOS – Descubre la naturaleza</title>
+
+    <!-- Google Fonts: Cormorant Garamond (Títulos editoriales) & Plus Jakarta Sans (Textos limpios) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS vía CDN para diseño responsivo y utilidades limpias -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración personalizada de Tailwind con la paleta ecológica solicitada -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'verde-bosque': '#1B3B2B',
+                        'verde-natural': '#3A6B4C',
+                        'beige-calido': '#F5F2EB',
+                        'blanco-puro': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos personalizados para animaciones suaves y detalles tipográficos -->
+    <style>
+        /* Suavizado de fuentes para mayor elegancia */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #F5F2EB;
+            color: #1B3B2B;
+        }
+
+        /* Animación discreta al hacer scroll (Intersection Observer) */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-element.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efecto zoom suave y orgánico en fotografías */
+        .photo-zoom {
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .group:hover .photo-zoom {
+            transform: scale(1.05);
+        }
+
+        /* Respaldo sutil en caso de carga lenta de imágenes */
+        .img-placeholder {
+            background-color: #254735;
+        }
+    </style>
+</head>
+<body class="bg-beige-calido text-verde-bosque font-sans selection:bg-verde-natural selection:text-blanco-puro overflow-x-hidden">
+
+    <!-- =====================================================================
+         A. PORTADA PRINCIPAL (HERO)
+         Protagonismo visual absoluto, sin menús ni elementos distractores.
+    ====================================================================== -->
+    <header class="relative w-full min-h-screen flex flex-col items-center justify-center text-center px-6 py-20 overflow-hidden bg-verde-bosque">
+        
+        <!-- Fotografía panorámica de fondo (Montañas con neblina / bosque exuberante - Unsplash) -->
+        <img 
+            src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2000&q=85" 
+            alt="Bosque montañoso cubierto de neblina al amanecer"
+            onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/1B3B2B/F5F2EB?text=BIENVENIDOS';"
+            class="absolute inset-0 w-full h-full object-cover object-center scale-105 animate-[pulse_20s_ease-in-out_infinite_alternate]"
+        >
+
+        <!-- Capa de superposición sutil para garantizar legibilidad perfecta -->
+        <div class="absolute inset-0 bg-gradient-to-b from-verde-bosque/60 via-verde-bosque/45 to-verde-bosque/75"></div>
+
+        <!-- Contenido central de la portada -->
+        <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
+            <!-- Nombre del proyecto -->
+            <span class="reveal-element is-visible tracking-[0.35em] uppercase text-xs sm:text-sm font-medium text-beige-calido/90 mb-6 block">
+                BIENVENIDOS
+            </span>
+
+            <!-- Frase principal -->
+            <h1 class="reveal-element is-visible font-serif text-4xl sm:text-6xl md:text-7xl font-normal text-blanco-puro leading-[1.12] tracking-tight mb-6">
+                La naturaleza tiene lugares que merecen ser descubiertos
+            </h1>
+
+            <!-- Texto secundario -->
+            <p class="reveal-element is-visible font-sans font-light text-base sm:text-lg md:text-xl text-beige-calido/90 max-w-2xl leading-relaxed mb-12">
+                Explora, descubre y déjate sorprender por la riqueza natural de nuestro territorio
+            </p>
+
+            <!-- Botón discreto y elegante hacia la galería -->
+            <a 
+                href="#galeria-destinos" 
+                id="btn-descubrir"
+                class="reveal-element is-visible inline-flex items-center gap-3 px-8 py-4 rounded-full border border-blanco-puro/40 bg-blanco-puro/10 backdrop-blur-sm text-blanco-puro text-sm sm:text-base font-normal tracking-wide hover:bg-blanco-puro hover:text-verde-bosque transition-all duration-500 ease-out focus:outline-none focus:ring-2 focus:ring-blanco-puro/60"
+            >
+                <span>Descubrir destinos</span>
+                <!-- Icono flecha minimalista SVG -->
+                <svg class="w-4 h-4 transition-transform duration-500 group-hover:translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         B. GALERÍA DE DESTINOS
+         Cuadrícula limpia con 8 destinos naturales. Menos texto, más emoción.
+    ====================================================================== -->
+    <main id="galeria-destinos" class="w-full py-24 sm:py-32 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
+        
+        <!-- Separador visual sutil y minimalista -->
+        <div class="reveal-element flex flex-col items-center text-center mb-16 sm:mb-24">
+            <div class="w-12 h-[1px] bg-verde-natural/50 mb-6"></div>
+            <p class="font-serif italic text-2xl sm:text-3xl text-verde-natural">
+                Menos información, más inspiración
+            </p>
+        </div>
+
+        <!-- Cuadrícula de 8 tarjetas visuales -->
+        <section aria-label="Galería de destinos naturales" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-16 sm:gap-y-20">
+            
+            <!-- Destino 1: Cascadas escondidas -->
+            <article class="reveal-element group flex flex-col">
+                <div class="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-2xl img-placeholder shadow-sm mb-6">
+                    <img 
+                        src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=85" 
+                        alt="Cascada rodeada de vegetación verde profunda"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x1000/3A6B4C/FFFFFF?text=Cascadas+escondidas';"
+                        class="w-full h-full object-cover object-center photo-zoom"
+                    >
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-medium text-verde-bosque mb-2">
+                    Cascadas escondidas
+                </h2>
+                <p class="font-sans font-light text-sm sm:text-base text-verde-bosque/80 leading-relaxed max-w-md">
+                    Déjate sorprender por la fuerza del agua y la tranquilidad de los paisajes naturales.
+                </p>
+            </article>
+
+            <!-- Destino 2: Senderos de niebla -->
+            <article class="reveal-element group flex flex-col md:mt-16">
+                <div class="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-2xl img-placeholder shadow-sm mb-6">
+                    <img 
+                        src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85" 
+                        alt="Sendero silencioso entre árboles altos envueltos en neblina"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x1000/3A6B4C/FFFFFF?text=Senderos+de+niebla';"
+                        class="w-full h-full object-cover object-center photo-zoom"
+                    >
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-medium text-verde-bosque mb-2">
+                    Senderos de niebla
+                </h2>
+                <p class="font-sans font-light text-sm sm:text-base text-verde-bosque/80 leading-relaxed max-w-md">
+                    Camina entre nubes bajas donde cada paso revela el susurro silencioso del bosque.
+                </p>
+            </article>
+
+            <!-- Destino 3: Lagunas de altura -->
+            <article class="reveal-element group flex flex-col">
+                <div class="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-2xl img-placeholder shadow-sm mb-6">
+                    <img 
+                        src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85" 
+                        alt="Laguna de aguas tranquilas reflejando las montañas"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x1000/3A6B4C/FFFFFF?text=Lagunas+de+altura';"
+                        class="w-full h-full object-cover object-center photo-zoom"
+                    >
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-medium text-verde-bosque mb-2">
+                    Lagunas de altura
+                </h2>
+                <p class="font-sans font-light text-sm sm:text-base text-verde-bosque/80 leading-relaxed max-w-md">
+                    Espejos de agua pura que reflejan el cielo infinito en lo alto de la montaña.
+                </p>
+            </article>
+
+            <!-- Destino 4: Bosques ancestrales -->
+            <article class="reveal-element group flex flex-col md:mt-16">
+                <div class="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-2xl img-placeholder shadow-sm mb-6">
+                    <img 
+                        src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85" 
+                        alt="Árboles centenarios cubiertos de musgo y luz suave"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x1000/3A6B4C/FFFFFF?text=Bosques+ancestrales';"
+                        class="w-full h-full object-cover object-center photo-zoom"
+                    >
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-medium text-verde-bosque mb-2">
+                    Bosques ancestrales
+                </h2>
+                <p class="font-sans font-light text-sm sm:text-base text-verde-bosque/80 leading-relaxed max-w-md">
+                    Santuarios vivos donde árboles centenarios guardan la memoria intacta de la tierra.
+                </p>
+            </article>
+
+            <!-- Destino 5: Valles silenciosos -->
+            <article class="reveal-element group flex flex-col">
+                <div class="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-2xl img-placeholder shadow-sm mb-6">
+                    <img 
+                        src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=85" 
+                        alt="Valle verde amplio bañado por la luz dorada"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x1000/3A6B4C/FFFFFF?text=Valles+silenciosos';"
+                        class="w-full h-full object-cover object-center photo-zoom"
+                    >
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-medium text-verde-bosque mb-2">
+                    Valles silenciosos
+                </h2>
+                <p class="font-sans font-light text-sm sm:text-base text-verde-bosque/80 leading-relaxed max-w-md">
+                    Horizontes verdes y serenos que invitan a respirar profundo y detener el tiempo.
+                </p>
+            </article>
+
+            <!-- Destino 6: Miradores del alba -->
+            <article class="reveal-element group flex flex-col md:mt-16">
+                <div class="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-2xl img-placeholder shadow-sm mb-6">
+                    <img 
+                        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85" 
+                        alt="Montañas iluminadas por los primeros rayos del amanecer"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x1000/3A6B4C/FFFFFF?text=Miradores+del+alba';"
+                        class="w-full h-full object-cover object-center photo-zoom"
+                    >
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-medium text-verde-bosque mb-2">
+                    Miradores del alba
+                </h2>
+                <p class="font-sans font-light text-sm sm:text-base text-verde-bosque/80 leading-relaxed max-w-md">
+                    Contempla cómo los primeros rayos de luz despiertan las cumbres sobre un mar de nubes.
+                </p>
+            </article>
+
+            <!-- Destino 7: Ríos cristalinos -->
+            <article class="reveal-element group flex flex-col">
+                <div class="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-2xl img-placeholder shadow-sm mb-6">
+                    <img 
+                        src="https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?auto=format&fit=crop&w=1200&q=85" 
+                        alt="Río transparente fluyendo entre piedras y vegetación"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x1000/3A6B4C/FFFFFF?text=Rios+cristalinos';"
+                        class="w-full h-full object-cover object-center photo-zoom"
+                    >
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-medium text-verde-bosque mb-2">
+                    Ríos cristalinos
+                </h2>
+                <p class="font-sans font-light text-sm sm:text-base text-verde-bosque/80 leading-relaxed max-w-md">
+                    Corrientes transparentes que fluyen entre piedras milenarias llevando vida a cada rincón.
+                </p>
+            </article>
+
+            <!-- Destino 8: Cumbres serenas -->
+            <article class="reveal-element group flex flex-col md:mt-16">
+                <div class="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-2xl img-placeholder shadow-sm mb-6">
+                    <img 
+                        src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1200&q=85" 
+                        alt="Cumbres elevadas en calma bajo un cielo despejado"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x1000/3A6B4C/FFFFFF?text=Cumbres+serenas';"
+                        class="w-full h-full object-cover object-center photo-zoom"
+                    >
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-medium text-verde-bosque mb-2">
+                    Cumbres serenas
+                </h2>
+                <p class="font-sans font-light text-sm sm:text-base text-verde-bosque/80 leading-relaxed max-w-md">
+                    Alturas majestuosas donde el viento limpio y el silencio renuevan el espíritu.
+                </p>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         C. MENSAJE DE CIERRE
+         Sección inmersiva con fotografía natural de fondo y mensaje poético.
+    ====================================================================== -->
+    <section aria-label="Mensaje de cierre" class="relative w-full py-32 sm:py-44 px-6 flex items-center justify-center text-center overflow-hidden bg-verde-bosque">
+        
+        <!-- Fotografía natural de fondo -->
+        <img 
+            src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=2000&q=85" 
+            alt="Rayos de sol filtrándose a través de la copa de un árbol en el bosque"
+            loading="lazy"
+            onerror="this.onerror=null; this.src='https://placehold.co/1920x900/1B3B2B/F5F2EB?text=Descubre+la+naturaleza';"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+        >
+
+        <!-- Superposición sutil oscura para legibilidad óptima -->
+        <div class="absolute inset-0 bg-verde-bosque/65"></div>
+
+        <!-- Mensaje centrado y poético -->
+        <div class="relative z-10 max-w-3xl mx-auto">
+            <blockquote class="reveal-element font-serif italic text-3xl sm:text-5xl md:text-[3.25rem] font-normal text-blanco-puro leading-snug">
+                “Hay lugares que no necesitan palabras, solo una oportunidad para descubrirlos”
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         D. PIE DE PÁGINA (FOOTER)
+         Fondo verde bosque, diseño minimalista y cierre institucional.
+    ====================================================================== -->
+    <footer class="w-full bg-verde-bosque text-beige-calido py-16 sm:py-20 px-6 border-t border-blanco-puro/10">
+        <div class="max-w-5xl mx-auto flex flex-col items-center text-center">
+            
+            <!-- Nombre BIENVENIDOS -->
+            <p class="font-serif text-2xl sm:text-3xl tracking-[0.25em] uppercase text-blanco-puro mb-3">
+                BIENVENIDOS
+            </p>
+
+            <!-- Frase inspiradora -->
+            <p class="font-sans font-light text-sm sm:text-base text-beige-calido/80 tracking-wide mb-10">
+                Descubre. Explora. Conecta con la naturaleza
+            </p>
+
+            <!-- Línea divisoria sutil -->
+            <div class="w-16 h-[1px] bg-blanco-puro/15 mb-8"></div>
+
+            <!-- Año 2026 y derechos reservados -->
+            <p class="font-sans font-light text-xs text-beige-calido/60 tracking-wider">
+                © 2026 BIENVENIDOS. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT BÁSICO Y LIMPIO
+         1. Desplazamiento suave (smooth scroll) compatible con todos los navegadores.
+         2. Observador de intersección (Intersection Observer) para aparición discreta.
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Desplazamiento suave al hacer clic en "Descubrir destinos"
+            const btnDescubrir = document.getElementById('btn-descubrir');
+            const galeriaSection = document.getElementById('galeria-destinos');
+
+            if (btnDescubrir && galeriaSection) {
+                btnDescubrir.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    galeriaSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            }
+
+            // 2. Animación fade-in sutil al entrar en pantalla (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal-element');
+
+            if ('IntersectionObserver' in window) {
+                const observerOptions = {
+                    root: null,
+                    rootMargin: '0px 0px -60px 0px',
+                    threshold: 0.12
+                };
+
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            // Dejar de observar una vez animado para optimizar rendimiento
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+
+                revealElements.forEach(element => {
+                    revealObserver.observe(element);
+                });
+            } else {
+                // Respaldo inmediato para navegadores antiguos sin IntersectionObserver
+                revealElements.forEach(element => {
+                    element.classList.add('is-visible');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
